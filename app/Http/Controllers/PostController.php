@@ -3,24 +3,28 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Post;
 
 class PostController extends Controller
 {
-    \
+    private $posts = [
+        ['id' => 1, 'title' => 'First Post', 'content' => 'post 1   post 1 post 1 post 1 post 1 post 1 post 1 post 1'],
+        ['id' => 2, 'title' => 'Second Post', 'content' => 'post 2   post 2 post 2 post 2 post 2 post 2 post 2 post 2 post 2'],
+        ['id' => 3, 'title' => 'Third Post', 'content' => 'post 3  post 3 post 3 post 3 post 3 post 3 post 3 post 3 post 3'],
+    ];
+
    
     public function index() {
-        $posts = Post::all();
-        return view('posts.index', compact('posts'));
+        $posts = $this->posts;
+        return view('posts.posts', compact('posts'));
     }
 
     public function create() {
         return view('posts.create');
     }
 
-    public function store(){ 
-        
-    return redirect('/posts');
+    public function store(){
+        echo "stored";
+        return redirect('/posts');
     }
 
     public function show($id) {
