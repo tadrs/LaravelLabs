@@ -8,3 +8,6 @@ Route::get('/', function () {
 });
 
 Route::resource('posts', PostController::class);
+
+Route::post('/posts/{id}/comments', [PostController::class, 'storeComment']);
+Route::delete('/comments/{id}', [PostController::class, 'destroyComment']);

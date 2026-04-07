@@ -1,20 +1,37 @@
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-<form action="/posts" method="POST" class="mx-auto max-w-md space-y-4 rounded-lg border border-gray-300 bg-gray-100 p-6">
-    @csrf
-  <div>
-    <label class="block text-sm font-medium text-gray-900" for="email">Title</label>
+<div class="max-w-md mx-auto mt-10">
+    @if ($errors->any())
+        <div class="bg-red-100 text-red-700 p-4 mb-4 rounded">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    <input class="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none" id="Title" type="text" placeholder="post title">
-  </div>
+    <form action="/posts" method="POST" class="space-y-4 border p-6 bg-gray-50 rounded shadow">
+        @csrf
+        <div>
+            <label class="block font-medium">Title</label>
+            <input type="text" name="title" value="{{ old('title') }}" class="w-full border p-2 rounded">
+        </div>
 
-  <div>
-    <label class="block text-sm font-medium text-gray-900" for="content">Content</label>
+        <div>
+            <label class="block font-medium">Description</label>
+            <textarea name="content" rows="4" class="w-full border p-2 rounded">{{ old('content') }}</textarea>
+        </div>
 
-    <textarea class="mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none" id="content" rows="4" placeholder="Post content"></textarea>
-  </div>
+        <div>
+            <label class="block font-medium">Post Creator</label>
+            <select name="user_id" class="w-full border p-2 rounded">
+                @foreach ($users as $user)
+                    <option value="{{ $user->id }}">{{ $user->name }}</option>
+                @endforeach
+            </select>
+        </div>
 
-  <button class="block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600" type="submit">
-    Create Post
-  </button>
-</form>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">Create Post</button>
+    </form>
+</div>

@@ -12,7 +12,7 @@ class StorePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,20 @@ class StorePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|min:3|unique:posts,title',
+            'content' => 'required|min:10',
+            'user_id' => 'required|exists:users,id'
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'The title field is required.',
+            'title.unique' => 'The title must be unique.',
+            'title.min' => 'The title must be at least 3 characters.',
+            'content.required' => 'The content field is required.',
+            'content.min' => 'The content must be at least 10 characters.',
         ];
     }
 }
