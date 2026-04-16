@@ -25,6 +25,7 @@ class StorePostRequest extends FormRequest
         return [
             'title' => 'required|min:3|unique:posts,title',
             'content' => 'required|min:10',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg|max:7192',
             'user_id' => 'required|exists:users,id'
         ];
     }

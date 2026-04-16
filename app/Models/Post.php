@@ -15,7 +15,7 @@ class Post extends Model
 
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['title', 'content', 'user_id'];
+    protected $fillable = ['title', 'content', 'user_id', 'image'];
 
     public function comments() {
         return $this->morphMany(Comment::class, 'commentable');

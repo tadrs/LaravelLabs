@@ -1,3 +1,7 @@
+@extends('layouts.app')
+@section('title', 'Create Comment')
+@section('content')
+
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 <div class="flex items-center justify-center min-h-screen bg-gray-100">

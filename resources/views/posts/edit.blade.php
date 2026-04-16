@@ -1,3 +1,7 @@
+@extends('layouts.app')
+@section('title', 'Edit Post')
+@section('content')
+
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 <div class="py-10">

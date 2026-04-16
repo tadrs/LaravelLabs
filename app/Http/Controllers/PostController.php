@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\User;
 use App\Models\Comment;
 use App\Http\Requests\StorePostRequest;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -22,13 +23,14 @@ class PostController extends Controller
     }
 
     public function store(StorePostRequest $request) {
-        Post::create($request->validated()); 
-        return redirect('/posts');
-    }
+        $data = $request->validated(); 
 
-    public function restore($id) {
-        Post::withTrashed()->findOrFail($id)->restore();
-        return back();
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
+
+        Post::create($data);
+        return redirect('/posts');
     }
 
     public function show($id) {
@@ -46,42 +48,49 @@ class PostController extends Controller
         $request->validate([
             'title' => 'required|min:3|unique:posts,title,' . $id,
             'content' => 'required|min:10',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg|max:2048'
         ]);
 
-        $post = Post::find($id);
-        $post->update([
-            'title' => $request->title,
-            'content' => $request->content,
-        ]);
-        
+        $post = Post::findOrFail($id);
+        $data = $request->only(['title', 'content']);
+
+        if ($request->hasFile('image')) {
+            if ($post->image && Storage::disk('public')->exists($post->image)) {
+                Storage::disk('public')->delete($post->image);
+            }
+
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
+
+        $post->update($data);
         return redirect('/posts');
     }
 
     public function destroy($id) {
         $post = Post::findOrFail($id);
+
+        if ($post->image && Storage::disk('public')->exists($post->image)) {
+            Storage::disk('public')->delete($post->image);
+        }      
+
         $post->delete();
         return redirect('/posts');
     }
 
+    public function restore($id) {
+        Post::withTrashed()->findOrFail($id)->restore();
+        return back();
+    }
 
     public function storeComment(Request $request, $postId) {
-        $request->validate([
-            'content' => 'required|min:1'
-        ]);
-
+        $request->validate(['content' => 'required|min:1']);
         $post = Post::findOrFail($postId);
-
-        $post->comments()->create([
-            'content' => $request->content,
-        ]);
-
-        return back()->with('success', 'Comment added successfully!');
+        $post->comments()->create(['content' => $request->content]);
+        return back();
     }
 
     public function destroyComment($id) {
-        $comment = Comment::findOrFail($id);
-        $comment->delete();
-
-        return back()->with('success', 'Comment deleted!');
+        Comment::findOrFail($id)->delete();
+        return back();
     }
 }

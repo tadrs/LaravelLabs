@@ -1,3 +1,7 @@
+@extends('layouts.app')
+@section('title', 'Post Details')
+@section('content')
+
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 <div class="max-w-4xl mx-auto mt-10 space-y-6 pb-20">
@@ -5,6 +9,11 @@
         <h2 class="text-xl font-bold border-b pb-2 mb-4 text-indigo-600">Post Info</h2>
         <p class="mb-2"><strong>Title:</strong> {{ $post->title }}</p>
         <p><strong>Description:</strong> {{ $post->content }}</p>
+        @if($post->image)
+            <div class="mt-4 w-96">
+                <img src="{{ asset('storage/' . $post->image) }}"  alt="Post Image" class="w-full h-64 object-cover rounded-lg">
+            </div>
+        @endif
     </div>
 
     <div class="border rounded-lg p-6 bg-white shadow-sm">
@@ -34,6 +43,9 @@
                 <p class="text-gray-500 italic">No comments yet. Be the first to comment!</p>
             @endforelse
         </ul>
+
+        
+
 
         <form action="/posts/{{ $post->id }}/comments" method="POST" class="flex gap-2">
             @csrf
