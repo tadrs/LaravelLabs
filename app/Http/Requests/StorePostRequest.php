@@ -25,7 +25,7 @@ class StorePostRequest extends FormRequest
         return [
             'title' => 'required|min:3|unique:posts,title',
             'content' => 'required|min:10',
-            'image' => 'nullable|image|mimes:jpg,png,jpeg|max:7192',
+            'image' => 'nullable|image|mimes:jpg,png,jpeg|max:10240',
             'user_id' => 'required|exists:users,id'
         ];
     }
@@ -38,6 +38,7 @@ class StorePostRequest extends FormRequest
             'title.min' => 'The title must be at least 3 characters.',
             'content.required' => 'The content field is required.',
             'content.min' => 'The content must be at least 10 characters.',
+            'image.image' => 'The file must be an image.'
         ];
     }
 }

@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Comment;
 use App\Http\Requests\StorePostRequest;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -22,14 +23,18 @@ class PostController extends Controller
         return view('posts.create', compact('users'));
     }
 
-    public function store(StorePostRequest $request) {
-        $data = $request->validated(); 
+    public function store(StorePostRequest $request) { 
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('posts', 'public');
+            $image= $request->file('image')->store('posts', 'public');
         }
 
-        Post::create($data);
+        Post::create([
+            'title' => $request->title,
+            'content' => $request->content,
+            'image' => $image ?? null,
+            'user_id' => Auth::id(),
+        ]);
         return redirect('/posts');
     }
 

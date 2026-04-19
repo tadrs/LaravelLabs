@@ -18,11 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::resource('posts', PostController::class); 
-Route::post('/posts/{id}/restore', [PostController::class, 'restore']); 
-
-Route::post('/posts/{post}/comments', [PostController::class, 'storeComment'])->name('comments.store');
-Route::delete('/comments/{id}', [PostController::class, 'destroyComment'])->name('comments.destroy');
-
 
 require __DIR__.'/auth.php';
+
+Route::resource('posts', PostController::class)->middleware('auth');
